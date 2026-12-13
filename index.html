@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}[hidden]{display:none!important}:root{color-scheme:light}</style>
+<title>Frau Lena</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@500;700&display=swap">
+<style>
+/* Layout : une colonne téléphone, la maîtresse parle depuis son tableau, onglets en bas */
+:root{
+  --bg:#eef3f1; --card:#ffffff; --ink:#14251f; --soft:#566b63; --line:#cfddd7;
+  --board:#1f4d43; --chalk:#f4faf6; --yellow:#ffd45c; --on-yellow:#2a2100;
+  --ok:#1d7a46; --okbg:#dcf3e4; --no:#b23a2b; --nobg:#fbe3df;
+  --der:#1c63b7; --die:#b8323f; --das:#23784a;
+  --display:"Shantell Sans","Comic Sans MS",cursive; --body:"Atkinson Hyperlegible",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a17; --card:#182723; --ink:#e8f2ed; --soft:#9db4ab; --line:#2d433c;
+  --board:#23564a; --ok:#6fd69b; --okbg:#153a27; --no:#ff9b8d; --nobg:#442019;
+  --der:#7db6ff; --die:#ff8f99; --das:#6fd69b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a17; --card:#182723; --ink:#e8f2ed; --soft:#9db4ab; --line:#2d433c;
+  --board:#23564a; --ok:#6fd69b; --okbg:#153a27; --no:#ff9b8d; --nobg:#442019;
+  --der:#7db6ff; --die:#ff8f99; --das:#6fd69b; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--body)}
+*{box-sizing:border-box}
+#app{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 100px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:1.5rem} h2{font-size:1.2rem;margin:22px 0 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}.opt:disabled{opacity:1}
+.board{background:var(--board);color:var(--chalk);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.board svg{flex:none;width:76px;height:76px}
+.board p{margin:0;min-width:0}
+.board .who{font-family:var(--display);color:var(--yellow);font-size:.95rem}
+.board .de{font-family:var(--display);font-size:1.25rem}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;background:var(--yellow);color:var(--on-yellow);margin-top:14px;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.list{display:grid;gap:10px}
+.lesson{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.lesson.next{border-color:var(--yellow)}
+.lesson .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--board);color:var(--chalk);display:grid;place-items:center;font-family:var(--display)}
+.lesson span.t{display:block;min-width:0;flex:1}
+.lesson small{display:block;color:var(--soft)}
+.stars{color:var(--ink);white-space:nowrap;letter-spacing:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+nav button{flex:1;background:none;border:0;border-radius:10px;padding:10px 2px;color:var(--soft);font-size:.9rem}
+nav button[aria-current="page"]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--yellow)}
+.bar{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.x{background:none;border:0;font-size:1.5rem;line-height:1;padding:4px 8px}
+.word{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.word div{flex:1;min-width:0}
+.word b{font-size:1.1rem} .word small{display:block;color:var(--soft)}
+.say{flex:none;border:2px solid var(--line);background:none;border-radius:50%;width:42px;height:42px}
+.der{color:var(--der)} .die{color:var(--die)} .das{color:var(--das)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+.opt.good{border-color:var(--ok);background:var(--okbg)} .opt.bad{border-color:var(--no);background:var(--nobg)}
+.q{font-size:1.15rem;font-weight:700;margin:18px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 13px}
+.answer{min-height:58px;border-bottom:2px dashed var(--line);padding-bottom:8px}
+input[type=text]{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:12px}
+.fb{border-radius:14px;padding:12px;margin-top:14px}
+.fb.good{background:var(--okbg)} .fb.bad{background:var(--nobg)}
+.fb strong{display:block}
+.msg{border-radius:16px;padding:10px 13px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.lena{background:var(--board);color:var(--chalk);margin-right:28px}
+.msg.me{background:var(--card);border:1px solid var(--line);margin-left:40px}
+.note{color:var(--soft);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" aria-label="Sections"></nav>
+<script>
+const LESSONS=[
+{id:"l1",lvl:"A0",t:"Dire bonjour",s:"Saluer et prendre congé",
+ intro:[["Hallo!","Bienvenue ! Je suis Frau Lena, ta maîtresse. On avance par petits pas, et se tromper fait partie du cours."],["Guten Tag!","En allemand, les noms prennent toujours une majuscule : der Tag, le jour."],["Wie geht's?","« Comment ça va ? » On répond souvent « Gut, danke ! »."]],
+ v:[["Hallo","salut"],["Guten Morgen","bonjour (le matin)"],["Guten Tag","bonjour (la journée)"],["Guten Abend","bonsoir"],["Gute Nacht","bonne nuit"],["Tschüss","au revoir (familier)"],["Auf Wiedersehen","au revoir (poli)"],["danke","merci"],["bitte","s'il te plaît, de rien"]],
+ x:[{k:"qcm",q:"Il est 8 h du matin. Tu dis…",o:["Guten Morgen","Gute Nacht","Guten Abend"],w:"Morgen = matin."},
+    {k:"qcm",q:"« Wie geht's? » : que réponds-tu ?",o:["Gut, danke!","Guten Tag!","Tschüss!"],w:"On te demande comment tu vas."},
+    {k:"order",q:"Dis : « Bonjour, comment ça va ? »",a:"Hallo wie geht's"}]},
+{id:"l2",lvl:"A0",t:"Se présenter",s:"Nom, pays, ville",
+ intro:[["Ich heiße Lena.","« Je m'appelle Lena. » Ich = je, du = tu."],["Wie heißt du?","« Comment t'appelles-tu ? » Le verbe est en 2e position, après le mot interrogatif."],["Ich komme aus der Schweiz.","aus = d'où l'on vient. in = où l'on habite : Ich wohne in Genf. La Suisse garde son article : die Schweiz, aus der Schweiz."]],
+ v:[["ich","je"],["du","tu"],["ich heiße","je m'appelle"],["ich komme aus","je viens de"],["ich wohne in","j'habite à"],["Frankreich","la France"],["die Schweiz","la Suisse","die"],["Freut mich","enchanté(e)"]],
+ x:[{k:"order",q:"Dis : « Je m'appelle Paul. »",a:"Ich heiße Paul"},
+    {k:"qcm",q:"Ich komme ___ Frankreich.",o:["aus","in","an"],w:"Pour l'origine : aus."},
+    {k:"type",q:"Écris en allemand : « J'habite à Berlin. »",a:["Ich wohne in Berlin"],w:"wohnen in = habiter à."},
+    {k:"order",q:"Demande : « D'où viens-tu ? »",a:"Woher kommst du"}]},
+{id:"l3",lvl:"A0",t:"Les sons",s:"Lire et prononcer",
+ intro:[["ei, ie","ei se dit « aï » (nein). ie se dit « i » long (Sie)."],["ch, sch, eu","sch = « ch » français. eu = « oï » (neun). ch est un souffle, doux dans ich, raclé dans Buch."],["w, v, z","w se dit « v », v se dit souvent « f » (Vater), z se dit « ts »."],["ä, ö, ü, ß","ä ≈ è, ö ≈ eu, ü ≈ u français, ß = ss. Touche le haut-parleur pour écouter chaque mot."]],
+ v:[["nein","non"],["vier","quatre"],["neun","neuf"],["die Schule","l'école","die"],["das Buch","le livre","das"],["der Vater","le père","der"],["die Zeit","le temps","die"],["schön","beau"],["die Straße","la rue","die"]],
+ x:[{k:"qcm",q:"Dans « Wein » (vin), « ei » se prononce…",o:["aï","i long","è"],w:"ei = aï, ie = i long."},
+    {k:"qcm",q:"La lettre « z » se prononce…",o:["ts","z","s"],w:"Zeit se dit « tsaït »."},
+    {k:"listen",de:"Vier",o:["vier","Feier","wir"]},
+    {k:"listen",de:"schön",o:["schön","schon","Schule"]}]},
+{id:"l4",lvl:"A0",t:"Les nombres",s:"Compter jusqu'à 20, dire son âge",
+ intro:[["eins, zwei, drei…","Apprends-les à voix haute, c'est le plus efficace."],["dreizehn","De 13 à 19 : le chiffre + zehn. Exceptions à retenir : sechzehn et siebzehn."],["Ich bin zwanzig Jahre alt.","L'âge se dit avec « être » (sein), pas avec « avoir »."]],
+ v:[["eins","1"],["zwei","2"],["drei","3"],["vier","4"],["fünf","5"],["sechs","6"],["sieben","7"],["acht","8"],["neun","9"],["zehn","10"],["elf","11"],["zwölf","12"],["zwanzig","20"]],
+ x:[{k:"qcm",q:"drei + vier = ?",o:["sieben","sechs","acht"],w:"3 + 4 = 7, sieben."},
+    {k:"type",q:"Écris 16 en allemand.",a:["sechzehn"],w:"sechs perd son s : sechzehn."},
+    {k:"listen",de:"zwölf",o:["zwölf","zwei","zehn"]},
+    {k:"order",q:"Dis : « J'ai dix-huit ans. »",a:"Ich bin achtzehn Jahre alt"}]},
+{id:"l5",lvl:"A1",t:"Der, die, das",s:"Le genre des noms",
+ intro:[["der, die, das","Trois genres : masculin (der), féminin (die), neutre (das). Au pluriel : toujours die."],["der Tisch","Le genre ne suit pas le français. Apprends chaque nom avec son article, et sa couleur : bleu, rouge, vert."],["ein, eine","« un, une » : ein pour der et das, eine pour die (au nominatif, la forme du sujet)."]],
+ v:[["der Tisch","la table","der"],["der Stuhl","la chaise","der"],["der Hund","le chien","der"],["die Katze","le chat","die"],["die Lampe","la lampe","die"],["die Tür","la porte","die"],["das Haus","la maison","das"],["das Kind","l'enfant","das"],["das Fenster","la fenêtre","das"]],
+ x:[{k:"qcm",q:"___ Haus",o:["das","der","die"],w:"das Haus, neutre."},
+    {k:"qcm",q:"___ Katze",o:["die","der","das"],w:"die Katze, féminin."},
+    {k:"qcm",q:"Das ist ___ Lampe.",o:["eine","ein"],w:"die Lampe → eine Lampe."},
+    {k:"qcm",q:"Das ist ___ Hund.",o:["ein","eine"],w:"der Hund → ein Hund."},
+    {k:"type",q:"Écris avec l'article : « la table »",a:["der Tisch"],w:"Masculin en allemand."}]},
+{id:"l6",lvl:"A1",t:"Les verbes au présent",s:"sein, haben et les verbes réguliers",
+ intro:[["ich lerne, du lernst","Verbe régulier : radical + terminaison. ich -e, du -st, er/sie -t, wir -en, ihr -t, sie/Sie -en."],["sein : ich bin, du bist, er ist","Être. Au pluriel : wir sind, ihr seid, sie sind."],["haben : ich habe, du hast, er hat","Avoir. Au pluriel : wir haben, ihr habt, sie haben."]],
+ v:[["lernen","apprendre"],["wohnen","habiter"],["kommen","venir"],["spielen","jouer"],["trinken","boire"],["machen","faire"],["sein","être"],["haben","avoir"]],
+ x:[{k:"qcm",q:"Du ___ Deutsch.",o:["lernst","lernt","lerne"],w:"du → -st."},
+    {k:"qcm",q:"Er ___ müde. (être)",o:["ist","bist","sind"],w:"er ist."},
+    {k:"type",q:"Ich ___ einen Hund. (haben)",a:["habe"],w:"ich habe. Au complément, der devient den : einen Hund."},
+    {k:"type",q:"Wir ___ in Lausanne. (wohnen)",a:["wohnen"],w:"wir → -en."},
+    {k:"order",q:"Dis : « Nous apprenons l'allemand. »",a:"Wir lernen Deutsch"}]},
+{id:"l7",lvl:"A1",t:"Au café",s:"Commander et payer",
+ intro:[["Ich möchte einen Kaffee, bitte.","« Je voudrais un café, s'il vous plaît. » möchte est la formule polie."],["einen, eine, ein","Ce que tu commandes est un complément (accusatif) : der → einen. die et das ne changent pas."],["Was kostet das?","« Combien ça coûte ? » Pour payer : « Die Rechnung, bitte. »"]],
+ v:[["der Kaffee","le café","der"],["der Tee","le thé","der"],["das Wasser","l'eau","das"],["die Milch","le lait","die"],["der Kuchen","le gâteau","der"],["ich möchte","je voudrais"],["die Rechnung","l'addition","die"],["Was kostet das?","combien ça coûte ?"]],
+ x:[{k:"qcm",q:"Ich möchte ___ Tee, bitte.",o:["einen","ein","eine"],w:"der Tee → einen Tee."},
+    {k:"qcm",q:"Ich möchte ___ Wasser.",o:["ein","einen","eine"],w:"das Wasser → ein Wasser."},
+    {k:"order",q:"Commande : « Je voudrais un café, s'il vous plaît. »",a:"Ich möchte einen Kaffee bitte"},
+    {k:"type",q:"Demande l'addition : « L'addition, s'il vous plaît. »",a:["Die Rechnung bitte"],w:"die Rechnung = l'addition."}]},
+{id:"l8",lvl:"A1",t:"Poser des questions",s:"Qui, quoi, où, comment",
+ intro:[["Wer? Was? Wo?","Attention aux faux amis de l'oreille : wer = qui, wo = où."],["Wo wohnst du?","Question avec mot interrogatif : mot + verbe + sujet."],["Kommst du?","Question oui/non : le verbe passe en tête."]],
+ v:[["wer","qui"],["was","quoi"],["wo","où"],["woher","d'où"],["wie","comment"],["wann","quand"],["warum","pourquoi"],["wie viel","combien"]],
+ x:[{k:"qcm",q:"___ bist du? — Ich bin Marie.",o:["Wer","Wo","Was"],w:"wer = qui."},
+    {k:"qcm",q:"___ wohnst du? — In Bern.",o:["Wo","Wer","Woher"],w:"wo = où."},
+    {k:"order",q:"Demande : « Tu apprends l'allemand ? »",a:"Lernst du Deutsch"},
+    {k:"type",q:"Demande : « Comment t'appelles-tu ? »",a:["Wie heißt du"],w:"wie = comment."}]}
+];
+
+const app=document.getElementById("app"), nav=document.getElementById("nav");
+const canSpeak="speechSynthesis" in window;
+let S={name:"",done:{},errors:[],t:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("fraulena")||"{}"))}catch(e){}
+let doc=null, sample=null, view="home", run=null, chat=[], busy=false;
+
+function save(){S.t=Date.now();try{localStorage.setItem("fraulena",JSON.stringify(S))}catch(e){}push()}
+let writing=false, again=false;
+async function push(){
+  if(!doc)return; if(writing){again=true;return}
+  writing=true;
+  try{await doc.set(JSON.parse(JSON.stringify(S)))}catch(e){}
+  writing=false; if(again){again=false;push()}
+}
+(async()=>{
+  if(!window.claude)return;
+  claude.use("sample").then(x=>{sample=x;if(view==="talk")render()});
+  try{
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const id=user&&await user.id(); if(!db||!id)return;
+    const ref=db.doc("data/users/"+id+"/progress");
+    const snap=await ref.get();
+    if(snap.exists){
+      const r=JSON.parse(JSON.stringify(snap.data()));
+      const done={...S.done}; for(const k in r.done||{})done[k]=Math.max(done[k]||0,r.done[k]);
+      if((r.t||0)>S.t)S={...S,...r}; S.done=done;
+    }
+    doc=ref; if(S.t)save(); if(!run&&view!=="talk")render();
+  }catch(e){}
+})();
+
+function el(tag,attrs={},...kids){
+  const n=document.createElement(tag);
+  for(const k in attrs){ if(k==="on")n.onclick=attrs[k]; else if(k==="class")n.className=attrs[k]; else if(attrs[k]!==false&&attrs[k]!=null)n.setAttribute(k,attrs[k]) }
+  n.append(...kids.filter(x=>x!=null&&x!==false)); return n;
+}
+function speak(text){
+  if(!canSpeak)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("de"));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+const sayBtn=t=>canSpeak?el("button",{class:"say",type:"button","aria-label":"Écouter "+t,on:()=>speak(t)},"🔊"):null;
+
+function face(mood){
+  const mouth={happy:'<path d="M38 62q12 14 24 0z" fill="#8c2f39"/>',soft:'<path d="M42 66q8 4 16 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>',n:'<path d="M40 63q10 9 20 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>'}[mood||"n"];
+  const s=document.createElement("span");
+  s.innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Frau Lena"><circle cx="50" cy="50" r="50" fill="#ffd45c"/><circle cx="50" cy="18" r="13" fill="#6b3f2a"/><circle cx="50" cy="49" r="31" fill="#6b3f2a"/><ellipse cx="50" cy="54" rx="24" ry="27" fill="#f2c4a0"/><path d="M25 46q6-22 30-19q18 2 20 19q-20-2-29-13q-7 11-21 13z" fill="#6b3f2a"/><g fill="none" stroke="#1f4d43" stroke-width="2.5"><circle cx="39" cy="50" r="8"/><circle cx="61" cy="50" r="8"/><path d="M47 50h6"/></g><circle cx="39" cy="50" r="2.6" fill="#14251f"/><circle cx="61" cy="50" r="2.6" fill="#14251f"/>'+mouth+'<path d="M24 100q4-20 26-20t26 20z" fill="#f4faf6"/></svg>';
+  return s.firstChild;
+}
+const board=(de,fr,mood)=>el("div",{class:"board"},face(mood),el("p",{},el("span",{class:"who"},"Frau Lena"),el("br"),de?el("span",{class:"de",lang:"de"},de):null,de?el("br"):null,fr));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+const nextLesson=()=>LESSONS.find(l=>!S.done[l.id]);
+const gender=(w,g)=>el("b",{class:g||"",lang:"de"},w);
+
+/* ---------- exercices ---------- */
+function vocabQ(l,i){
+  const [de,fr]=l.v[i];
+  const others=shuffle(l.v.filter((_,j)=>j!==i)).slice(0,2).map(w=>w[1]);
+  return {key:l.id+":v"+i,k:"qcm",q:"Que veut dire « "+de+" » ?",say:de,o:[fr,...others],w:de+" = "+fr+"."};
+}
+const fromKey=key=>{const[id,r]=key.split(":");const l=LESSONS.find(x=>x.id===id);if(!l)return null;
+  if(r[0]==="v")return l.v[+r.slice(1)]?vocabQ(l,+r.slice(1)):null;
+  const x=l.x[+r.slice(1)];return x?{...x,key}:null};
+const playable=x=>x&&(x.k!=="listen"||canSpeak);
+
+function startLesson(l){
+  const vq=shuffle(l.v.map((_,i)=>i)).slice(0,4).map(i=>vocabQ(l,i));
+  const xs=l.x.map((x,i)=>({...x,key:l.id+":x"+i})).filter(playable);
+  run={l,phase:"intro",step:0,queue:[...vq,...xs]};
+  run.total=run.queue.length;run.ok=0;run.miss=new Set();render();
+}
+function startReview(){
+  let q=shuffle(S.errors.map(fromKey).filter(playable)).slice(0,10);
+  if(!q.length){
+    const pool=[];LESSONS.filter(l=>S.done[l.id]).forEach(l=>{l.v.forEach((_,i)=>pool.push(vocabQ(l,i)));l.x.forEach((x,i)=>pool.push({...x,key:l.id+":x"+i}))});
+    q=shuffle(pool.filter(playable)).slice(0,8);
+  }
+  run={l:null,phase:"ex",queue:q,total:q.length,ok:0,miss:new Set()};render();
+}
+const norm=s=>s.toLowerCase().replace(/[.,!?;:«»"]/g,"").replace(/[’`]/g,"'").replace(/\s+/g," ").trim();
+const plain=s=>norm(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+
+function answer(x,good,shown,extra){
+  if(!good){run.miss.add(x.key);if(!S.errors.includes(x.key))S.errors.push(x.key);run.queue.push(x)}
+  else{run.ok++;if(!run.miss.has(x.key))S.errors=S.errors.filter(k=>k!==x.key)}
+  run.queue.shift();save();
+  const praise=["Sehr gut!","Super!","Genau!","Prima!"][Math.random()*4|0];
+  const fb=el("div",{class:"fb "+(good?"good":"bad"),role:"status"},
+    el("strong",{},good?praise+" Très bien.":"Pas tout à fait. On la reverra tout à l'heure."),
+    good?null:el("div",{},"Réponse : ",el("b",{lang:"de"},shown)),
+    el("div",{},(extra||"")+(x.w||"")));
+  const nx=el("button",{class:"btn",on:render},"Continuer");
+  app.querySelector(".board svg").replaceWith(face(good?"happy":"soft"));
+  app.append(fb,nx);nx.scrollIntoView({block:"nearest"});
+}
+function exercise(x){
+  app.append(board(null,x.k==="listen"?"Écoute bien, puis choisis le mot.":x.k==="order"?"Remets les mots dans l'ordre.":x.k==="type"?"À toi d'écrire.":"Choisis la bonne réponse."));
+  if(x.k==="qcm"||x.k==="listen"){
+    const right=x.o[0];
+    app.append(el("p",{class:"q"},x.k==="listen"?"Quel mot entends-tu ?":x.q));
+    const s=x.k==="listen"?x.de:x.say;
+    if(s&&canSpeak)app.append(el("button",{class:"btn ghost",on:()=>speak(s)},"🔊 Écouter"));
+    const opts=shuffle(x.o).map(o=>{const b=el("button",{class:"opt"},o);b.onclick=()=>{
+      opts.forEach(c=>{c.disabled=true;if(c.textContent===right)c.classList.add("good")});
+      if(o!==right)b.classList.add("bad");answer(x,o===right,right)};return b});
+    app.append(...opts);
+  }else if(x.k==="order"){
+    app.append(el("p",{class:"q"},x.q));
+    const line=el("div",{class:"chips answer","aria-label":"Ta phrase"}),bank=el("div",{class:"chips"});
+    const check=el("button",{class:"btn",disabled:"",on:()=>{
+      const got=[...line.children].map(c=>c.textContent).join(" ");
+      app.querySelectorAll(".chip,.btn").forEach(c=>c.disabled=true);check.remove();
+      answer(x,norm(got)===norm(x.a),x.a)}},"Vérifier");
+    shuffle(x.a.split(" ")).forEach(w=>{const c=el("button",{class:"chip",lang:"de"},w);c.onclick=()=>{(c.parentNode===bank?line:bank).append(c);check.disabled=!line.children.length};bank.append(c)});
+    app.append(line,bank,check);
+  }else{
+    app.append(el("p",{class:"q"},x.q));
+    const inp=el("input",{type:"text",id:"rep",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",lang:"de","aria-label":"Ta réponse"});
+    const keys=el("div",{class:"chips"},...["ä","ö","ü","ß"].map(c=>el("button",{class:"chip",type:"button",on:()=>{inp.setRangeText(c,inp.selectionStart,inp.selectionEnd,"end");inp.focus()}},c)));
+    let sent=false;
+    const go=()=>{if(sent||!inp.value.trim())return;sent=true;
+      const exact=x.a.some(a=>norm(a)===norm(inp.value)),near=x.a.some(a=>plain(a)===plain(inp.value));
+      inp.disabled=true;check.remove();keys.remove();
+      answer(x,exact||near,x.a[0],!exact&&near?"Orthographe exacte : "+x.a[0]+". ":"")};
+    const check=el("button",{class:"btn",on:go},"Vérifier");
+    inp.onkeydown=e=>{if(e.key==="Enter")go()};
+    app.append(inp,keys,check);
+  }
+}
+function quit(){run=null;render()}
+function progressTop(pct){app.append(el("header",{},el("button",{class:"x","aria-label":"Quitter la leçon",on:quit},"×"),el("div",{class:"bar"},el("i",{style:"width:"+pct+"%"}))))}
+function words(l){return el("div",{class:"list"},...l.v.map(([de,fr,g])=>el("div",{class:"word"},el("div",{},gender(de,g),el("small",{},fr)),sayBtn(de))))}
+
+function lessonView(){
+  const {l}=run;
+  if(run.phase==="intro"){
+    progressTop(run.step/(l.intro.length+1)*25);
+    const [de,fr]=l.intro[run.step];
+    app.append(board(de,fr));
+    if(canSpeak&&l.id!=="l3")app.append(el("button",{class:"btn ghost",on:()=>speak(de)},"🔊 Écouter"));
+    app.append(el("button",{class:"btn",on:()=>{if(++run.step>=l.intro.length)run.phase="words";render()}},"J'ai compris"));
+  }else if(run.phase==="words"){
+    progressTop(25);
+    app.append(board(null,"Voici les mots du jour. Écoute-les et répète à voix haute."),el("h2",{},l.t),words(l),
+      el("button",{class:"btn",on:()=>{run.phase="ex";render()}},"Passer aux exercices"));
+  }else if(run.queue.length){
+    progressTop((l?30:0)+run.ok/run.total*(l?70:100));
+    exercise(run.queue[0]);
+  }else{
+    const m=run.miss.size,n=m===0?3:m<=2?2:1;
+    if(l){S.done[l.id]=Math.max(S.done[l.id]||0,n);save()}
+    app.append(board(n===3?"Ausgezeichnet!":"Gut gemacht!",(l?"Leçon terminée. ":"Révision terminée. ")+(m?m+" réponse(s) à retravailler, c'est comme ça qu'on retient.":"Aucune faute."),"happy"));
+    if(l)app.append(el("h2",{class:"stars","aria-label":n+" étoiles sur 3"},stars(n)));
+    app.append(el("button",{class:"btn",on:quit},"Retour au parcours"));
+  }
+}
+
+function home(){
+  const n=nextLesson(),count=Object.keys(S.done).length;
+  app.append(el("header",{},el("h1",{},"Frau Lena"),el("span",{class:"note"},count+" / "+LESSONS.length+" leçons")));
+  app.append(board(S.name?"Hallo, "+S.name+"!":"Hallo!",!count?"Je t'accompagne de zéro jusqu'aux bases de l'A1. Commençons par dire bonjour.":n?"Aujourd'hui, je te propose : « "+n.t+" »."+(S.errors.length?" Une petite révision t'attend aussi.":""):"Tu as fini tout le parcours. Reviens réviser quand tu veux.","happy"));
+  if(!S.name){
+    const inp=el("input",{type:"text",id:"prenom",placeholder:"Ton prénom (facultatif)","aria-label":"Ton prénom",maxlength:"30"});
+    inp.onchange=()=>{S.name=inp.value.trim();save();render()};app.append(inp);
+  }
+  app.append(el("button",{class:"btn",on:()=>n?startLesson(n):startReview()},n?(count?"Continuer":"Commencer la leçon 1"):"Réviser"));
+  let lvl="";const list=el("div",{class:"list"});
+  LESSONS.forEach((l,i)=>{
+    if(l.lvl!==lvl){lvl=l.lvl;list.append(el("h2",{},lvl==="A0"?"A0 · Premiers pas":"A1 · Les bases"))}
+    list.append(el("button",{class:"lesson"+(n===l?" next":""),on:()=>startLesson(l)},el("span",{class:"n"},String(i+1)),el("span",{class:"t"},el("b",{},l.t),el("small",{},l.s)),S.done[l.id]?el("span",{class:"stars"},stars(S.done[l.id])):null));
+  });
+  app.append(list);
+}
+function review(){
+  const any=S.errors.length||Object.keys(S.done).length;
+  app.append(el("header",{},el("h1",{},"Révision")),board(null,!any?"Termine d'abord une leçon, puis je préparerai tes révisions.":S.errors.length?S.errors.length+" question(s) t'ont résisté. On les reprend ensemble.":"Aucune erreur en attente. Un petit tour pour entretenir la mémoire ?"));
+  if(any)app.append(el("button",{class:"btn",on:startReview},"Lancer la révision"));
+}
+function lexicon(){
+  app.append(el("header",{},el("h1",{},"Mes mots")),el("p",{class:"note"},"Couleur des noms : ",el("b",{class:"der"},"der"),", ",el("b",{class:"die"},"die"),", ",el("b",{class:"das"},"das"),"."));
+  LESSONS.forEach(l=>app.append(el("h2",{},l.t),words(l)));
+}
+function talk(){
+  app.append(el("header",{},el("h1",{},"Parler")),board("Wie geht's?","Écris-moi en allemand, même deux mots. Je réponds simplement et je te corrige."));
+  if(!sample){app.append(el("p",{class:"note"},"La conversation libre fonctionne quand l'application est ouverte dans Claude, connecté à ton compte. Les leçons, elles, marchent sans."));return}
+  const log=el("div",{"aria-live":"polite"});
+  chat.forEach(m=>log.append(el("div",{class:"msg "+(m.role==="user"?"me":"lena")},m.content)));
+  const inp=el("input",{type:"text",id:"chat",placeholder:"Hallo! Ich heiße…","aria-label":"Ton message",autocomplete:"off",maxlength:"300"});
+  const btn=el("button",{class:"btn"},"Envoyer");
+  const note=el("p",{class:"note"},"Chaque message utilise un peu de ton quota Claude. Frau Lena est une IA et peut se tromper.");
+  const send=async()=>{
+    const t=inp.value.trim();if(!t||busy)return;busy=true;btn.disabled=true;inp.value="";
+    log.append(el("div",{class:"msg me"},t));
+    const out=el("div",{class:"msg lena"},"…");log.append(out);out.scrollIntoView({block:"nearest"});
+    const seen=LESSONS.filter(l=>S.done[l.id]).map(l=>l.t).join(", ")||"aucune";
+    const rules="Tu es Frau Lena, maîtresse d'allemand bienveillante et franche. L'élève est francophone, niveau A0-A1. Leçons terminées : "+seen+". Réponds en 1 à 3 phrases allemandes très simples, chacune suivie de sa traduction française entre parenthèses. Si le message contient une faute, commence par la corriger en une ligne en français. Si l'élève écrit en français, aide-le à le dire en allemand. Termine par une question simple. Texte brut, sans markdown.";
+    try{
+      const r=await sample([{role:"user",content:rules},...chat.slice(-10),{role:"user",content:t}],{cache:false,modelTier:"quick",onText:({text})=>{out.textContent=text}});
+      out.textContent=r.text;chat.push({role:"user",content:t},{role:"assistant",content:r.text});
+    }catch(e){out.textContent=e.code==="rate_limited"?"Trop de messages à la fois. Attends un moment puis réessaie.":e.code==="not_granted"?"La conversation n'est pas autorisée. Les leçons restent disponibles.":"Je n'ai pas pu répondre. Réessaie dans un instant.";inp.value=t}
+    busy=false;btn.disabled=false;
+  };
+  btn.onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  app.append(log,inp,btn,note);
+}
+
+const TABS=[["home","Parcours",home],["review","Révision",review],["words","Mots",lexicon],["talk","Parler",talk]];
+function render(){
+  app.textContent="";nav.hidden=!!run;
+  nav.textContent="";TABS.filter(t=>t[0]!=="talk"||window.claude).forEach(([id,label])=>nav.append(el("button",{"aria-current":view===id?"page":false,on:()=>{view=id;render();scrollTo(0,0)}},label)));
+  if(run)lessonView();else TABS.find(t=>t[0]===view)[2]();
+  if(run)scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
