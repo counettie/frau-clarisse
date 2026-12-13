@@ -85,7 +85,42 @@ input[type=text]{width:100%;min-width:0;font:inherit;color:var(--ink);background
 .msg.lena{background:var(--board);color:var(--chalk);margin-right:28px}
 .msg.me{background:var(--card);border:1px solid var(--line);margin-left:40px}
 .note{color:var(--soft);font-size:.92rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Frau Clarisse, fée maîtresse */
+.fairy{overflow:visible}
+.fairy:not(.wide){animation:bob 3.4s ease-in-out infinite}
+.fairy .wl,.fairy .wr{animation:flap 1.8s ease-in-out infinite}
+.fairy .wl{transform-origin:34px 64px}.fairy .wr{transform-origin:66px 64px}
+.fairy .tw{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.fairy .wand-in{transform-origin:0 0}
+.fairy .head{transform-origin:50px 92px}
+.f-nein .head{animation:shakehead .5s ease-in-out 4}
+.f-nein .wand-in{animation:wag .28s ease-in-out infinite alternate}
+.f-nein .wl,.f-nein .wr{animation-duration:.45s}
+.f-flick .wand-in{animation:flick .8s ease-out 1}
+.nn{font-family:var(--display);font-weight:700;text-anchor:middle;fill:var(--no);opacity:0;transform-box:fill-box;transform-origin:center;animation:nein .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.nn1{animation-delay:.25s}.nn2{animation-delay:.95s}.nn3{animation-delay:1.65s}
+.f-nein .bub{animation:bubin .3s ease-out both;transform-box:fill-box;transform-origin:left center}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes flap{50%{transform:scaleX(.78)}}
+@keyframes tw{0%,100%{transform:scale(.45);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+@keyframes shakehead{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes wag{from{transform:rotate(-22deg)}to{transform:rotate(14deg)}}
+@keyframes flick{0%{transform:rotate(0)}25%{transform:rotate(-26deg)}55%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+@keyframes nein{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes bubin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.scene{margin-top:14px}
+.magic{display:block;width:100%;background:none;border:0;padding:0;border-radius:16px}
+.magic svg{display:block;width:100%;height:auto;max-height:250px}
+.slot{border:3px dashed var(--line);border-radius:18px;margin-top:4px}
+.slot>*{visibility:hidden}
+.slot img.bon{margin-top:0;aspect-ratio:1080/1350}
+.slot>div>.note{padding:0 4px}
+.slot.in{border-color:transparent;animation:pop 1s cubic-bezier(.2,1.1,.3,1) both;transform-origin:74% 0}
+.slot.in>*{visibility:visible}
+.slot.still{animation:none}
+@keyframes pop{0%{transform:translateY(-170px) scale(.04) rotate(-14deg);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+.ticket.locked{border-color:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.nn{opacity:1!important}.lead,.loop{display:none}}
 </style>
 </head>
 <body>
@@ -222,13 +257,144 @@ function alertSound(){
 }
 const sayBtn=t=>AUDIO[t]?el("button",{class:"say",type:"button","aria-label":"Écouter "+t,on:()=>speak(t)},"🔊"):null;
 
-function face(mood){
-  const mouth={happy:'<path d="M38 62q12 14 24 0z" fill="#8c2f39"/>',soft:'<path d="M42 66q8 4 16 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>',n:'<path d="M40 63q10 9 20 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>'}[mood||"n"];
-  const s=document.createElement("span");
-  const eye=x=>'<ellipse cx="'+x+'" cy="51" rx="7.5" ry="6.5" fill="#fff"/><circle cx="'+x+'" cy="51.5" r="5" fill="#2f9e5b"/><circle cx="'+x+'" cy="51.5" r="2.3" fill="#10231a"/><circle cx="'+(x+1.8)+'" cy="49.5" r="1.4" fill="#fff"/><path d="M'+(x-8)+' 47q8-6 16 0" stroke="#2b1810" stroke-width="2" fill="none" stroke-linecap="round"/>';
-  s.innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Frau Clarisse"><circle cx="50" cy="50" r="50" fill="#ffd45c"/><path d="M18 90q-6-18 1-40q3-36 31-36t31 36q7 22 1 40q-12 8-20 2h-24q-8 6-20-2z" fill="#3b2216"/><ellipse cx="50" cy="54" rx="23" ry="27" fill="#f2c4a0"/><path d="M26 47q0-27 26-27q21 2 22 27q-16-4-23-18q-7 14-25 18z" fill="#3b2216"/>'+eye(40)+eye(60)+mouth+'<path d="M26 98q5-17 24-17t24 17q-24 6-48 0z" fill="#f4faf6"/></svg>';
-  return s.firstChild;
+/* ---------- Frau Clarisse, fée maîtresse : lunettes, tresse, crayon magique ---------- */
+const NS="http://www.w3.org/2000/svg";
+const STAR="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6z";
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOOP="M103 60C128 58 146 30 172 30C200 30 204 64 178 69C154 73 146 42 172 33C192 26 208 38 214 54";
+function face(mood,extra){
+  mood=mood||"n";
+  const mouth={
+    happy:'<path d="M38 62q12 14 24 0z" fill="#8c2f39"/><path d="M42 63.5h16" stroke="#fff" stroke-width="2.4"/>',
+    soft:'<path d="M42 66q8 4 16 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    n:'<path d="M40 63q10 9 20 0" stroke="#8c2f39" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    nein:'<ellipse cx="50" cy="67" rx="6.5" ry="5" fill="#8c2f39"/>'}[mood]||"";
+  const eye=x=>'<ellipse cx="'+x+'" cy="51" rx="7.5" ry="6.5" fill="#fff"/><circle cx="'+x+'" cy="51.5" r="5" fill="#2f9e5b"/><circle cx="'+x+'" cy="51.5" r="2.3" fill="#10231a"/><circle cx="'+(x+1.8)+'" cy="49.5" r="1.4" fill="#fff"/>';
+  const brows=mood==="nein"
+    ?'<path d="M27 33l20 9M73 33l-20 9" stroke="#3b2216" stroke-width="3.4" stroke-linecap="round"/>'
+    :'<path d="M31 38q8-4 16-1M53 37q8-3 16 1" stroke="#3b2216" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  const spark=(x,y,k,d)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path class="tw" style="animation-delay:'+d+'s" d="'+STAR+'" fill="#fff6b0"/></g>';
+  const wide=extra!=null;
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox",wide?"-8 -8 232 124":"-8 -8 124 124");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Frau Clarisse, en fée, avec son crayon magique");
+  svg.setAttribute("class","fairy"+(wide?" wide":"")+(mood==="nein"?" f-nein":""));
+  svg.innerHTML=
+   '<circle cx="50" cy="50" r="50" fill="#ffd45c"/>'
+  +'<g class="wl"><ellipse cx="12" cy="40" rx="11" ry="28" transform="rotate(-22 12 40)" fill="#d6f0ff" fill-opacity=".85" stroke="#fff" stroke-width="1.4"/><ellipse cx="17" cy="70" rx="7" ry="15" transform="rotate(28 17 70)" fill="#d6f0ff" fill-opacity=".85" stroke="#fff" stroke-width="1.4"/></g>'
+  +'<g class="wr"><ellipse cx="88" cy="40" rx="11" ry="28" transform="rotate(22 88 40)" fill="#d6f0ff" fill-opacity=".85" stroke="#fff" stroke-width="1.4"/><ellipse cx="83" cy="70" rx="7" ry="15" transform="rotate(-28 83 70)" fill="#d6f0ff" fill-opacity=".85" stroke="#fff" stroke-width="1.4"/></g>'
+  +'<path d="M26 98q5-17 24-17t24 17q-24 6-48 0z" fill="#f4faf6"/>'
+  +'<path d="M44 82l6 6l6-6" fill="none" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/>'
+  +'<g class="head">'
+    +'<path d="M20 64q-5-50 30-50t30 50q-5 7-12 7h-36q-7 0-12-7z" fill="#3b2216"/>'
+    +'<ellipse cx="50" cy="54" rx="23" ry="27" fill="#f2c4a0"/>'
+    +'<path d="M26 47q0-27 26-27q21 2 22 27q-16-4-23-18q-7 14-25 18z" fill="#3b2216"/>'
+    +brows+eye(40)+eye(60)
+    +'<g fill="#fff" fill-opacity=".16" stroke="#7a2638" stroke-width="2.4"><circle cx="40" cy="51" r="10"/><circle cx="60" cy="51" r="10"/></g>'
+    +'<path d="M30 50l-5-2M70 50l5-2" stroke="#7a2638" stroke-width="2.2" stroke-linecap="round"/>'
+    +'<path d="M34 46q3-3 6-3.4M54 46q3-3 6-3.4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>'
+    +(mood==="nein"?'':'<circle cx="33" cy="64" r="4" fill="#f08a8a" opacity=".3"/><circle cx="67" cy="64" r="4" fill="#f08a8a" opacity=".3"/>')
+    +mouth
+    +'<g><path d="M28 70q-5 6-2 11q3 5 0 10q-2 5 1 9" stroke="#3b2216" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 74l4 4M27 82l-4 4M28 91l4 3M26 98l-3 3" stroke="#6a432c" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="104" r="4" fill="#ffd45c" stroke="#e0a800" stroke-width="1.2"/></g>'
+  +'</g>'
+  +'<path d="M68 96q11 0 16-9" stroke="#f4faf6" stroke-width="9" fill="none" stroke-linecap="round"/>'
+  +'<g transform="translate(86 82) rotate(-50)"><g class="wand-in">'
+    +'<rect x="-14" y="-2.7" width="6" height="5.4" rx="1.6" fill="#f08aa0"/><rect x="-8" y="-2.7" width="4" height="5.4" fill="#c9ced3"/><rect x="-4" y="-2.7" width="26" height="5.4" fill="#ffd45c" stroke="#e0a800" stroke-width=".6"/><path d="M-4 0h26" stroke="#e0a800" stroke-width=".7"/>'
+    +'<path d="M22-2.7l7 2.7l-7 2.7z" fill="#f2c4a0"/><path d="M27.2-.9L29 0l-1.8.9z" fill="#2b1810"/>'
+    +'<circle r="4.6" fill="#f2c4a0"/>'
+    +'<g transform="translate(33 0) rotate(50)"><path class="tw" d="'+STAR+'" fill="#fff6b0" transform="scale(1.3)"/></g>'
+  +'</g></g>'
+  +spark(8,12,.9,.2)+spark(94,10,.7,.9)+spark(100,92,.6,1.3)
+  +(wide?'<path class="loop" d="'+LOOP+'" fill="none" stroke="#ffd45c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/><g class="lead" transform="translate(103 60)" style="opacity:0"><path d="'+STAR+'" fill="#fff" transform="scale(1.9)"/></g>':"")
+  +(extra||"");
+  return svg;
 }
+const NEIN='<path class="bub" d="M124 52L110 62L124 70z" fill="var(--card)" stroke="var(--no)" stroke-width="2.4" stroke-linejoin="round"/>'
+  +'<rect class="bub" x="122" y="6" width="96" height="104" rx="18" fill="var(--card)" stroke="var(--no)" stroke-width="2.4"/>'
+  +'<path class="bub" d="M122.5 54L122.5 68" stroke="var(--card)" stroke-width="3.2"/>'
+  +'<text class="nn nn1" x="170" y="38" font-size="18">Nein,</text><text class="nn nn2" x="170" y="68" font-size="22">nein,</text><text class="nn nn3" x="170" y="102" font-size="26">NEIN !</text>';
+
+function burst(svg,x,y,n,spread){
+  if(calm()||!svg.isConnected)return;
+  const cols=["#ffd45c","#fff6b0","#ffffff","#ff9fb4","#9fd8ff"];
+  for(let i=0;i<n;i++){
+    const g=document.createElementNS(NS,"g"),p=document.createElementNS(NS,"path");
+    g.setAttribute("transform","translate("+x+" "+y+")");p.setAttribute("d",STAR);p.setAttribute("fill",cols[i%cols.length]);
+    g.append(p);svg.append(g);
+    const a=Math.PI*2*i/n+Math.random()*.5,d=spread*(.55+Math.random()*.6),s=.7+Math.random()*.9;
+    p.animate([{transform:"translate(0px,0px) scale("+s+") rotate(0deg)",opacity:1},
+      {transform:"translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(0) rotate(200deg)",opacity:0}],
+      {duration:800+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>g.remove();
+  }
+}
+function flick(svg){
+  if(calm())return;
+  svg.classList.add("f-flick");setTimeout(()=>svg.classList.remove("f-flick"),900);
+  burst(svg,103,60,7,30);
+}
+/* elle dessine une boucle en l'air, le crayon suit l'étoile ; puis done() */
+function cast(svg,done){
+  const path=svg.querySelector(".loop"),lead=svg.querySelector(".lead"),wand=svg.querySelector(".wand-in");
+  if(!path||calm()){done&&done({x:172,y:50});return}
+  const L=path.getTotalLength(),T=1700,t0=performance.now(),hx=86,hy=82;
+  path.style.opacity=1;path.style.strokeDasharray=L;path.style.strokeDashoffset=L;lead.style.opacity=1;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const tick=now=>{
+    if(!svg.isConnected)return;
+    const k=Math.min(1,(now-t0)/T),e=ease(k),p=path.getPointAtLength(L*e);
+    path.style.strokeDashoffset=L*(1-e);
+    lead.setAttribute("transform","translate("+p.x+" "+p.y+")");
+    const ang=Math.atan2(p.y-hy,p.x-hx)*180/Math.PI;
+    wand.style.transform="rotate("+Math.max(-30,Math.min(35,ang+50))+"deg)";
+    if(k<1){requestAnimationFrame(tick);return}
+    lead.style.opacity=0;wand.style.transform="";
+    burst(svg,172,50,18,52);
+    path.animate([{opacity:1},{opacity:0}],{duration:900,delay:200,fill:"forwards"});
+    done&&done(p);
+  };
+  requestAnimationFrame(tick);
+}
+let ac;
+function chime(){
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    [784,988,1175,1568].forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;
+      o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55);
+    });
+  }catch(e){}
+}
+const delivered=new Set();
+/* le bon surgit après la boucle */
+function bonScene(key,block){
+  const slot=el("div",{class:"slot"},block);
+  const btn=el("button",{class:"magic",type:"button","aria-label":"Frau Clarisse refait sa magie"});
+  let playing=false;
+  const play=()=>{
+    if(playing)return;playing=true;
+    slot.classList.remove("in","still");btn.replaceChildren(face("happy",""));
+    const svg=btn.firstChild;
+    if(calm()){slot.classList.add("in","still");delivered.add(key);playing=false;return}
+    setTimeout(()=>cast(svg,()=>{slot.classList.add("in");chime();delivered.add(key);playing=false}),450);
+  };
+  btn.onclick=play;
+  btn.append(face("happy",""));
+  if(delivered.has(key)||calm())slot.classList.add("in","still");else setTimeout(play,150);
+  return el("div",{class:"scene"},btn,slot);
+}
+/* score trop bas : pas de bon, « nein, nein, nein ! » */
+function neinScene(){
+  const btn=el("button",{class:"magic",type:"button","aria-label":"Frau Clarisse dit non, non, non"});
+  const play=()=>{
+    btn.replaceChildren(face("nein",NEIN));
+    [250,950,1650].forEach(t=>setTimeout(()=>{if(btn.isConnected)speak("nein")},t));
+  };
+  btn.onclick=play;play();
+  return el("div",{class:"scene"},btn);
+}
+
 const board=(de,fr,mood)=>el("div",{class:"board"},face(mood),el("p",{},el("span",{class:"who"},"Frau Clarisse"),el("br"),de?el("span",{class:"de",lang:"de"},de):null,de?el("br"):null,fr));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
@@ -274,7 +440,7 @@ function answer(x,good,shown,extra){
     good?null:el("div",{},"Réponse : ",el("b",{lang:"de"},shown)),
     el("div",{},(extra||"")+(x.w||"")));
   const nx=el("button",{class:"btn",on:render},"Continuer");
-  app.querySelector(".board svg").replaceWith(face(good?"happy":"soft"));
+  const f=face(good?"happy":"soft");app.querySelector(".board svg").replaceWith(f);if(good)flick(f);
   app.append(fb,nx);nx.scrollIntoView({block:"nearest"});
 }
 function exercise(x){
@@ -332,15 +498,23 @@ function lessonView(){
     exercise(run.queue[0]);
   }else if(run.test){
     if(!run.saved){run.saved=true;S.test={score:run.ok,date:today(),passed:run.ok>=SEUIL};save()}
-    const ok=S.test.passed;
-    app.append(board(ok?"Ausgezeichnet!":"Weiter so!",run.ok+" bonnes réponses sur "+run.total+". "+(ok?"Test réussi, tu gagnes ton bon.":"Il en faut "+SEUIL+". Révise aujourd'hui et réessaie demain."),ok?"happy":"soft"),
-      el("button",{class:"btn",on:()=>{view="challenge";quit()}},ok?"Voir mon bon":"Retour au défi"));
+    const ok=S.test.passed,sc=S.test.score;
+    const go=el("button",{class:"btn",on:()=>{view="challenge";quit()}},ok?"Voir mon bon":"Retour au défi");
+    if(ok){
+      app.append(el("div",{class:"fb good",role:"status"},el("strong",{lang:"de"},"Ausgezeichnet!"),el("div",{},sc+" bonnes réponses sur "+run.total+". Test réussi : regarde, Frau Clarisse te prépare ton bon.")),
+        bonScene("vraie-vie",imageBlock(drawImage("Bon pour la vraie vie",sc+" / "+TEST.length,["Une récompense au choix","de Frau Clarisse · "+dateFr(S.test.date)]),"bon-vraie-vie.png","Bon pour "+RECOMPENSE+", score "+sc+" sur "+TEST.length)),go);
+    }else{
+      app.append(el("div",{class:"fb bad",role:"status"},el("strong",{lang:"de"},"Nein, nein, nein!"),el("div",{},sc+" bonnes réponses sur "+run.total+". Il en faut "+SEUIL+".")),
+        neinScene(),
+        el("div",{class:"ticket locked"},el("h2",{},"Bon verrouillé 🔒"),el("p",{},"Encore "+(SEUIL-sc)+" bonne(s) réponse(s) pour l'ouvrir. Révise aujourd'hui et réessaie demain.")),go);
+    }
   }else{
     const m=run.miss.size,n=m===0?3:m<=2?2:1;
     if(l){S.done[l.id]=Math.max(S.done[l.id]||0,n);save()}
     else if(!run.saved){run.saved=true;S.rev=today();S.revScore={ok:run.total-run.miss.size,total:run.total};save()}
     app.append(board(n===3?"Ausgezeichnet!":"Gut gemacht!",(l?"Leçon terminée. ":"Révision terminée. ")+(m?m+" réponse(s) à retravailler, c'est comme ça qu'on retient.":"Aucune faute."),"happy"));
     if(l)app.append(el("h2",{class:"stars","aria-label":n+" étoiles sur 3"},stars(n)));
+    flick(app.querySelector(".board svg"));
     app.append(el("button",{class:"btn",on:quit},view==="challenge"?"Retour au défi":"Retour au parcours"));
   }
 }
@@ -459,17 +633,17 @@ function challenge(){
   app.append(board(passed?"Bravo, Rudolf!":"7 Tage!",passed?"Tu as réussi le test. Ton bon est juste en dessous.":"Une semaine de travail, un bon point par jour, puis le test A1. Avec "+SEUIL+" bonnes réponses sur "+TEST.length+", tu gagnes un bon pour la vraie vie."));
   app.append(el("ol",{class:"days","aria-label":n+" jours validés sur 7"},...PLAN.map((_,i)=>el("li",{class:i<n?"ok":i===n?"now":""},el("span",{},i<n?"★":String(i+1)),el("small",{},i<n?dateFr(d[i]).slice(0,5):"Jour "+(i+1))))));
   if(passed){
-    app.append(imageBlock(drawImage("Bon pour la vraie vie",S.test.score+" / "+TEST.length,["Une récompense au choix","de Frau Clarisse · "+dateFr(S.test.date)]),"bon-vraie-vie.png","Bon pour "+RECOMPENSE+", score "+S.test.score+" sur "+TEST.length));
+    app.append(bonScene("vraie-vie",imageBlock(drawImage("Bon pour la vraie vie",S.test.score+" / "+TEST.length,["Une récompense au choix","de Frau Clarisse · "+dateFr(S.test.date)]),"bon-vraie-vie.png","Bon pour "+RECOMPENSE+", score "+S.test.score+" sur "+TEST.length)));
     return;
   }
   if(n&&d[n-1]===today()){
-    app.append(el("p",{},"Jour "+n+" validé. Reviens demain !"),imageBlock(pointImage(n),"bon-point-"+n+".png","Bon point "+n+", score "+dayScore(n-1)));
+    app.append(el("p",{},"Jour "+n+" validé. Reviens demain !"),bonScene("pt"+n,imageBlock(pointImage(n),"bon-point-"+n+".png","Bon point "+n+", score "+dayScore(n-1))));
   }else if(n<7){
     const ids=PLAN[n],ready=ids.length?ids.every(id=>S.done[id]):S.rev===today();
     app.append(el("h2",{},"Jour "+(n+1)+" : à faire"));
     if(ids.length)app.append(el("div",{class:"list"},...ids.map(id=>{const l=LESSONS.find(x=>x.id===id);return el("button",{class:"lesson",on:()=>startLesson(l)},el("span",{class:"t"},el("b",{},l.t),el("small",{},l.s)),el("span",{},S.done[id]?"✓ Faite":"À faire"))})));
     else app.append(el("button",{class:"lesson",on:startReview},el("span",{class:"t"},el("b",{},"Révision générale"),el("small",{},"Une session de révision aujourd'hui")),el("span",{},ready?"✓ Faite":"À faire")));
-    if(ready)app.append(imageBlock(pointImage(n+1),"bon-point-"+(n+1)+".png","Bon point "+(n+1)+", score "+dayScore(n)),
+    if(ready)app.append(bonScene("pt"+(n+1),imageBlock(pointImage(n+1),"bon-point-"+(n+1)+".png","Bon point "+(n+1)+", score "+dayScore(n))),
       el("button",{class:"btn",on:()=>{if(days().length===n){S.days=[...days(),today()];save();render()}}},"Je l'ai envoyé : valider mon jour"));
     else app.append(el("p",{class:"note"},"Termine le travail du jour pour recevoir ton bon point."));
     return;
